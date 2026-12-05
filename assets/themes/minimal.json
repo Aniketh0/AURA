@@ -1,0 +1,32 @@
+{
+  "schemaVersion": 1,
+  "themeId": "minimal",
+  "displayName": "Minimal",
+  "material": "flat_neutral",
+  "colors": {
+    "surfacePrimary": "#FF18191C",
+    "surfaceElevated": "#FF222428",
+    "surfaceInteractiveHover": "#FF2E3136",
+    "textPrimary": "#FFF2F3F5",
+    "textSecondary": "#FFB0B4BC",
+    "textMuted": "#FF7C8088",
+    "accentPrimary": "#FFE0E4EC",
+    "accentSecondary": "#FFA8AEBA",
+    "accentGlow": "#00000000",
+    "borderOuter": "#18FFFFFF",
+    "borderInnerHighlight": "#00000000",
+    "statusSuccess": "#FF4CC38A",
+    "statusWarning": "#FFE5A93B",
+    "statusDanger": "#FFE55353"
+  },
+  "metrics": {
+    "surfaceOpacity": 1.0,
+    "backdropBlurIntensity": 0.0,
+    "backdropTintOpacity": 1.0,
+    "borderThicknessDip": 1.0,
+    "glowRadiusDip": 0.0,
+    "shadowElevationDip": 6.0,
+    "shadowOpacity": 0.16,
+    "enableAnimatedHighlight": false
+  }
+}

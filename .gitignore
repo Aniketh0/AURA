@@ -1,0 +1,55 @@
+# Visual Studio & MSBuild artifacts
+.vs/
+[Bb]in/
+[Oo]bj/
+[Dd]ebug/
+[Rr]elease/
+x64/
+ARM64/
+out/
+build/
+packages/
+Generated Files/
+AppPackages/
+BundleArtifacts/
+*.aps
+*.ncb
+*.opendb
+*.opensdf
+*.sdf
+*.cachefile
+*.VC.db
+*.VC.VC.opendb
+*.user
+*.suo
+*.ipch
+*.iobj
+*.ipdb
+*.pdb
+*.ilk
+*.exp
+*.lib
+*.exe
+*.dll
+*.msix
+*.msixbundle
+*.appxbundle
+*.pfx
+*.cer
+
+# Linux / Cross-platform test build artifacts
+build-linux/
+*.o
+*.a
+*.d
+*.gcda
+*.gcno
+*.gcov
+aura_core_tests
+aura_integration_tests
+aura_ui_tests
+aura_sanitize_tests
+
+# OS files
+.DS_Store
+Thumbs.db

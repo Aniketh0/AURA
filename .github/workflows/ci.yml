@@ -1,0 +1,51 @@
+name: AURA Continuous Integration & Release Artifacts
+
+on:
+  push:
+    branches: [main, master]
+  pull_request:
+    branches: [main, master]
+  workflow_dispatch:
+
+env:
+  FORCE_JAVASCRIPT_ACTIONS_TO_NODE24: true
+
+jobs:
+  core-and-sanitizers:
+    name: Core, Persistence & UI Physics (GCC C++20 + ASan/UBSan)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Compile and run Core, Integration & UI test suites (-Werror)
+        run: make -j4 test
+      - name: Run AddressSanitizer & UndefinedBehaviorSanitizer verification
+        run: make -j4 sanitize
+
+  windows-x64-build:
+    name: Build AURA.exe & Signed MSIX (Windows x64)
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Setup MSBuild
+        uses: microsoft/setup-msbuild@v2
+
+      - name: Restore NuGet dependencies, Build Portable EXE & Run Tests (Release x64)
+        shell: pwsh
+        run: .\scripts\build-windows.ps1 -Configuration Release -Platform x64 -RunTests
+
+      - name: Build Signed MSIX Package & Sideload Certificate
+        shell: pwsh
+        run: .\scripts\package-msix.ps1 -Configuration Release -Platform x64
+
+      - name: Upload AURA Release Binaries (Portable EXE + Tests)
+        uses: actions/upload-artifact@v4
+        with:
+          name: AURA-win-x64-Binaries
+          path: out/Release-x64/
+
+      - name: Upload Signed MSIX Installer & Dev Certificate
+        uses: actions/upload-artifact@v4
+        with:
+          name: AURA-win-x64-MSIX-Installer
+          path: out/AppPackages/

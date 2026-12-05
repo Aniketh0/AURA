@@ -1,0 +1,32 @@
+{
+  "schemaVersion": 1,
+  "themeId": "neon",
+  "displayName": "Neon",
+  "material": "neon_luminescent",
+  "colors": {
+    "surfacePrimary": "#F50B0A16",
+    "surfaceElevated": "#FC151228",
+    "surfaceInteractiveHover": "#FF221D40",
+    "textPrimary": "#FFF8F6FF",
+    "textSecondary": "#FFBEB8E2",
+    "textMuted": "#FF847CAE",
+    "accentPrimary": "#FF00E5FF",
+    "accentSecondary": "#FFC44DFF",
+    "accentGlow": "#9400E5FF",
+    "borderOuter": "#9C00E5FF",
+    "borderInnerHighlight": "#5CC44DFF",
+    "statusSuccess": "#FF00F5A0",
+    "statusWarning": "#FFFFC837",
+    "statusDanger": "#FFFF3870"
+  },
+  "metrics": {
+    "surfaceOpacity": 0.96,
+    "backdropBlurIntensity": 0.45,
+    "backdropTintOpacity": 0.88,
+    "borderThicknessDip": 1.5,
+    "glowRadiusDip": 14.0,
+    "shadowElevationDip": 22.0,
+    "shadowOpacity": 0.55,
+    "enableAnimatedHighlight": true
+  }
+}

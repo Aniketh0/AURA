@@ -1,0 +1,160 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project DefaultTargets="Build" ToolsVersion="15.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup Label="ProjectConfigurations">
+    <ProjectConfiguration Include="Debug|x64">
+      <Configuration>Debug</Configuration>
+      <Platform>x64</Platform>
+    </ProjectConfiguration>
+    <ProjectConfiguration Include="Release|x64">
+      <Configuration>Release</Configuration>
+      <Platform>x64</Platform>
+    </ProjectConfiguration>
+  </ItemGroup>
+  <PropertyGroup Label="Globals">
+    <CppWinRTOptimized>true</CppWinRTOptimized>
+    <CppWinRTRootNamespaceAutoMerge>true</CppWinRTRootNamespaceAutoMerge>
+    <MinimalCoreWin>true</MinimalCoreWin>
+    <ProjectGuid>{A02A0004-5D24-4A1D-9A7C-000000000004}</ProjectGuid>
+    <ProjectName>AURA</ProjectName>
+    <RootNamespace>AURA</RootNamespace>
+    <DefaultLanguage>en-US</DefaultLanguage>
+    <MinimumVisualStudioVersion>16.0</MinimumVisualStudioVersion>
+    <AppContainerApplication>false</AppContainerApplication>
+    <ApplicationType>Windows Store</ApplicationType>
+    <ApplicationTypeRevision>10.0</ApplicationTypeRevision>
+    <UseWinUI>true</UseWinUI>
+    <EnableMsixTooling>true</EnableMsixTooling>
+    <WindowsAppSDKSelfContained>true</WindowsAppSDKSelfContained>
+    <UseCrtSDKReferenceStaticWarning>false</UseCrtSDKReferenceStaticWarning>
+    <WindowsPackageType Condition="'$(WindowsPackageType)' == ''">MSIX</WindowsPackageType>
+    <AppxPackage Condition="'$(WindowsPackageType)' != 'None'">true</AppxPackage>
+    <AppxPackage Condition="'$(WindowsPackageType)' == 'None'">false</AppxPackage>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.Default.props" />
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|x64'" Label="Configuration">
+    <ConfigurationType>Application</ConfigurationType>
+    <UseDebugLibraries>true</UseDebugLibraries>
+    <DesktopCompatible>true</DesktopCompatible>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'" Label="Configuration">
+    <ConfigurationType>Application</ConfigurationType>
+    <UseDebugLibraries>false</UseDebugLibraries>
+    <WholeProgramOptimization>true</WholeProgramOptimization>
+    <DesktopCompatible>true</DesktopCompatible>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.props" />
+  <ItemDefinitionGroup>
+    <ClCompile>
+      <PrecompiledHeader>NotUsing</PrecompiledHeader>
+    </ClCompile>
+    <Link>
+      <SubSystem>Windows</SubSystem>
+      <AdditionalDependencies>WindowsApp.lib;CoreMessaging.lib;dwmapi.lib;comctl32.lib;propsys.lib;shcore.lib;shell32.lib;ole32.lib;oleaut32.lib;user32.lib;gdi32.lib;advapi32.lib;psapi.lib;%(AdditionalDependencies)</AdditionalDependencies>
+    </Link>
+  </ItemDefinitionGroup>
+  <!-- Modular Windows App SDK 2.6.5 packages: explicitly excludes AI and ML/ONNX subpackages -->
+  <ItemGroup>
+    <PackageReference Include="Microsoft.Windows.CppWinRT" Version="3.0.260818.1" />
+    <PackageReference Include="Microsoft.Windows.SDK.BuildTools" Version="10.0.26100.1742" />
+    <PackageReference Include="Microsoft.WindowsAppSDK.Base" Version="2.6.5" />
+    <PackageReference Include="Microsoft.WindowsAppSDK.Foundation" Version="2.6.5" />
+    <PackageReference Include="Microsoft.WindowsAppSDK.InteractiveExperiences" Version="2.6.5" />
+    <PackageReference Include="Microsoft.WindowsAppSDK.DWrite" Version="2.6.5" />
+    <PackageReference Include="Microsoft.WindowsAppSDK.Runtime" Version="2.6.5" />
+    <PackageReference Include="Microsoft.WindowsAppSDK.WinUI" Version="2.6.5" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\AURA.Core\AURA.Core.vcxproj">
+      <Project>{A02A0001-5D24-4A1D-9A7C-000000000001}</Project>
+    </ProjectReference>
+    <ProjectReference Include="..\AURA.Persistence\AURA.Persistence.vcxproj">
+      <Project>{A02A0002-5D24-4A1D-9A7C-000000000002}</Project>
+    </ProjectReference>
+    <ProjectReference Include="..\AURA.Platform.Windows\AURA.Platform.Windows.vcxproj">
+      <Project>{A02A0003-5D24-4A1D-9A7C-000000000003}</Project>
+    </ProjectReference>
+  </ItemGroup>
+  <ItemGroup>
+    <ApplicationDefinition Include="App.xaml">
+      <SubType>Designer</SubType>
+    </ApplicationDefinition>
+    <Page Include="MainWindow.xaml">
+      <SubType>Designer</SubType>
+    </Page>
+    <Midl Include="App.idl">
+      <DependentUpon>App.xaml</DependentUpon>
+    </Midl>
+    <Midl Include="MainWindow.idl">
+      <DependentUpon>MainWindow.xaml</DependentUpon>
+    </Midl>
+  </ItemGroup>
+  <ItemGroup>
+    <ClInclude Include="pch.h" />
+    <ClInclude Include="App.xaml.h">
+      <DependentUpon>App.xaml</DependentUpon>
+    </ClInclude>
+    <ClInclude Include="MainWindow.xaml.h">
+      <DependentUpon>MainWindow.xaml</DependentUpon>
+    </ClInclude>
+    <ClInclude Include="Lifecycle\AuraApplicationCoordinator.h" />
+    <ClInclude Include="Lifecycle\SingleInstanceGuard.h" />
+    <ClInclude Include="..\AURA.UI\Components\ActivityContentPresenter.h" />
+    <ClInclude Include="..\AURA.UI\Island\DynamicIslandRenderer.h" />
+    <ClInclude Include="..\AURA.UI\Notch\NotchRenderer.h" />
+    <ClInclude Include="..\AURA.UI\Settings\SettingsWindowController.h" />
+    <ClInclude Include="..\AURA.UI\Themes\WinUiBrushPalette.h" />
+  </ItemGroup>
+  <ItemGroup>
+    <ClCompile Include="pch.cpp" />
+    <ClCompile Include="App.xaml.cpp">
+      <DependentUpon>App.xaml</DependentUpon>
+    </ClCompile>
+    <ClCompile Include="MainWindow.xaml.cpp">
+      <DependentUpon>MainWindow.xaml</DependentUpon>
+    </ClCompile>
+    <ClCompile Include="Lifecycle\AuraApplicationCoordinator.cpp" />
+    <ClCompile Include="Lifecycle\SingleInstanceGuard.cpp" />
+    <ClCompile Include="..\AURA.UI\Components\ActivityContentPresenter.cpp" />
+    <ClCompile Include="..\AURA.UI\Island\DynamicIslandRenderer.cpp" />
+    <ClCompile Include="..\AURA.UI\Notch\NotchRenderer.cpp" />
+    <ClCompile Include="..\AURA.UI\Settings\SettingsWindowController.cpp" />
+    <ClCompile Include="..\AURA.UI\Themes\WinUiBrushPalette.cpp" />
+    <ClCompile Include="$(GeneratedFilesDir)module.g.cpp" />
+  </ItemGroup>
+  <ItemGroup Condition="'$(WindowsPackageType)' != 'None'">
+    <AppxManifest Include="Package.appxmanifest">
+      <SubType>Designer</SubType>
+    </AppxManifest>
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="..\..\assets\themes\obsidian.json">
+      <Link>assets\themes\obsidian.json</Link>
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="..\..\assets\themes\glass.json">
+      <Link>assets\themes\glass.json</Link>
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="..\..\assets\themes\neon.json">
+      <Link>assets\themes\neon.json</Link>
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="..\..\assets\themes\minimal.json">
+      <Link>assets\themes\minimal.json</Link>
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Image Include="..\..\assets\icons\StoreLogo.png">
+      <Link>Assets\StoreLogo.png</Link>
+    </Image>
+    <Image Include="..\..\assets\icons\Square44x44Logo.png">
+      <Link>Assets\Square44x44Logo.png</Link>
+    </Image>
+    <Image Include="..\..\assets\icons\Square150x150Logo.png">
+      <Link>Assets\Square150x150Logo.png</Link>
+    </Image>
+    <Image Include="..\..\assets\icons\Wide310x150Logo.png">
+      <Link>Assets\Wide310x150Logo.png</Link>
+    </Image>
+  </ItemGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
+</Project>

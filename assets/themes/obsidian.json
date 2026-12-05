@@ -1,0 +1,32 @@
+{
+  "schemaVersion": 1,
+  "themeId": "obsidian",
+  "displayName": "Obsidian",
+  "material": "solid_matte",
+  "colors": {
+    "surfacePrimary": "#FC08090D",
+    "surfaceElevated": "#FF12141C",
+    "surfaceInteractiveHover": "#FF1E222E",
+    "textPrimary": "#FFF6F8FC",
+    "textSecondary": "#FFA6AEBE",
+    "textMuted": "#FF70788A",
+    "accentPrimary": "#FF5E8BFF",
+    "accentSecondary": "#FF826CFF",
+    "accentGlow": "#005E8BFF",
+    "borderOuter": "#1CFFFFFF",
+    "borderInnerHighlight": "#0EFFFFFF",
+    "statusSuccess": "#FF3ECF8E",
+    "statusWarning": "#FFF5A623",
+    "statusDanger": "#FFFF5C5C"
+  },
+  "metrics": {
+    "surfaceOpacity": 0.99,
+    "backdropBlurIntensity": 0.0,
+    "backdropTintOpacity": 0.98,
+    "borderThicknessDip": 1.0,
+    "glowRadiusDip": 0.0,
+    "shadowElevationDip": 20.0,
+    "shadowOpacity": 0.48,
+    "enableAnimatedHighlight": false
+  }
+}

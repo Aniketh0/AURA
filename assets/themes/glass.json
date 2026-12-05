@@ -1,0 +1,32 @@
+{
+  "schemaVersion": 1,
+  "themeId": "glass",
+  "displayName": "Glass",
+  "material": "frosted_glass",
+  "colors": {
+    "surfacePrimary": "#C6161A24",
+    "surfaceElevated": "#D8222836",
+    "surfaceInteractiveHover": "#E4323A4C",
+    "textPrimary": "#FFFAFCFF",
+    "textSecondary": "#FFCAD4E4",
+    "textMuted": "#FF96A2B6",
+    "accentPrimary": "#FF70B8FF",
+    "accentSecondary": "#FFA0D6FF",
+    "accentGlow": "#2A70B8FF",
+    "borderOuter": "#44FFFFFF",
+    "borderInnerHighlight": "#26FFFFFF",
+    "statusSuccess": "#FF3ECF8E",
+    "statusWarning": "#FFF5A623",
+    "statusDanger": "#FFFF5C5C"
+  },
+  "metrics": {
+    "surfaceOpacity": 0.84,
+    "backdropBlurIntensity": 0.85,
+    "backdropTintOpacity": 0.72,
+    "borderThicknessDip": 1.0,
+    "glowRadiusDip": 4.0,
+    "shadowElevationDip": 24.0,
+    "shadowOpacity": 0.34,
+    "enableAnimatedHighlight": false
+  }
+}

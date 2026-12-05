@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Package
+  xmlns="http://schemas.microsoft.com/appx/manifest/foundation/windows10"
+  xmlns:mp="http://schemas.microsoft.com/appx/2014/phone/manifest"
+  xmlns:uap="http://schemas.microsoft.com/appx/manifest/uap/windows10"
+  xmlns:uap3="http://schemas.microsoft.com/appx/manifest/uap/windows10/3"
+  xmlns:uap5="http://schemas.microsoft.com/appx/manifest/uap/windows10/5"
+  xmlns:rescap="http://schemas.microsoft.com/appx/manifest/foundation/windows10/restrictedcapabilities"
+  IgnorableNamespaces="mp uap uap3 uap5 rescap">
+
+  <Identity
+    Name="AuraDesktop.AURA"
+    Publisher="CN=AURA Open Source Project"
+    Version="1.0.0.0" />
+
+  <mp:PhoneIdentity PhoneProductId="d8a45112-3f9b-4e84-9b14-a02a10000001" PhonePublisherId="00000000-0000-0000-0000-000000000000"/>
+
+  <Properties>
+    <DisplayName>AURA</DisplayName>
+    <PublisherDisplayName>Project AURA Contributors</PublisherDisplayName>
+    <Logo>Assets\StoreLogo.png</Logo>
+    <Description>AURA — Customizable, animated contextual interaction layer (Notch &amp; Dynamic Island) for Windows 10 and Windows 11.</Description>
+  </Properties>
+
+  <Dependencies>
+    <!-- Minimum Windows 10 22H2 (Build 19045), tested up through current Windows 11 builds -->
+    <TargetDeviceFamily Name="Windows.Desktop" MinVersion="10.0.19045.0" MaxVersionTested="10.0.26100.0" />
+  </Dependencies>
+
+  <Resources>
+    <Resource Language="en-US"/>
+  </Resources>
+
+  <Applications>
+    <Application Id="App"
+      Executable="$targetnametoken$.exe"
+      EntryPoint="Windows.FullTrustApplication">
+      <uap:VisualElements
+        DisplayName="AURA"
+        Description="AURA — A New Way to Experience Windows"
+        BackgroundColor="#0A0A0E"
+        Square150x150Logo="Assets\Square150x150Logo.png"
+        Square44x44Logo="Assets\Square44x44Logo.png">
+        <uap:DefaultTile Wide310x150Logo="Assets\Wide310x150Logo.png" />
+      </uap:VisualElements>
+
+      <Extensions>
+        <!-- Official Windows StartupTask integration (user-controlled in Settings / Task Manager, clean on uninstall) -->
+        <uap5:Extension
+          Category="windows.startupTask"
+          Executable="$targetnametoken$.exe"
+          EntryPoint="Windows.FullTrustApplication">
+          <uap5:StartupTask
+            TaskId="AuraStartupTask"
+            Enabled="false"
+            DisplayName="AURA Interaction Layer" />
+        </uap5:Extension>
+      </Extensions>
+    </Application>
+  </Applications>
+
+  <Capabilities>
+    <!-- Required for WinUI 3 C++ desktop application -->
+    <rescap:Capability Name="runFullTrust" />
+    <!-- Official capability required so Windows Settings -> Privacy & security -> Notifications lists AURA for explicit user consent -->
+    <uap3:Capability Name="userNotificationListener" />
+  </Capabilities>
+</Package>

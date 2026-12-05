@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0D101B" />
+      <stop offset="100%" stop-color="#06070C" />
+    </linearGradient>
+    <linearGradient id="auraGlow" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#5E8BFF" />
+      <stop offset="50%" stop-color="#00E5FF" />
+      <stop offset="100%" stop-color="#C44DFF" />
+    </linearGradient>
+  </defs>
+  <rect x="8" y="8" width="240" height="240" rx="54" fill="url(#bg)" stroke="#242C44" stroke-width="3" />
+  <!-- Floating Dynamic Island Capsule with Luminescent Halo -->
+  <rect x="40" y="92" width="176" height="72" rx="36" fill="#0B0D14" stroke="url(#auraGlow)" stroke-width="5" />
+  <circle cx="80" cy="128" r="14" fill="url(#auraGlow)" />
+  <rect x="108" y="118" width="76" height="8" rx="4" fill="#F5F7FA" />
+  <rect x="108" y="132" width="48" height="6" rx="3" fill="#8C97B2" />
+</svg>

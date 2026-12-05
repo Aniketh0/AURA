@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup Label="ProjectConfigurations">
+    <ProjectConfiguration Include="Debug|x64">
+      <Configuration>Debug</Configuration>
+      <Platform>x64</Platform>
+    </ProjectConfiguration>
+    <ProjectConfiguration Include="Release|x64">
+      <Configuration>Release</Configuration>
+      <Platform>x64</Platform>
+    </ProjectConfiguration>
+  </ItemGroup>
+  <PropertyGroup Label="Globals">
+    <VCProjectVersion>17.0</VCProjectVersion>
+    <ProjectGuid>{A02A0003-5D24-4A1D-9A7C-000000000003}</ProjectGuid>
+    <Keyword>Win32Proj</Keyword>
+    <RootNamespace>AURAPlatformWindows</RootNamespace>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.Default.props" />
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|x64'" Label="Configuration">
+    <ConfigurationType>StaticLibrary</ConfigurationType>
+    <UseDebugLibraries>true</UseDebugLibraries>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'" Label="Configuration">
+    <ConfigurationType>StaticLibrary</ConfigurationType>
+    <UseDebugLibraries>false</UseDebugLibraries>
+    <WholeProgramOptimization>true</WholeProgramOptimization>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.props" />
+  <ItemGroup>
+    <PackageReference Include="Microsoft.Windows.CppWinRT" Version="3.0.260818.1" />
+    <PackageReference Include="Microsoft.Windows.SDK.BuildTools" Version="10.0.26100.1742" />
+    <PackageReference Include="Microsoft.WindowsAppSDK.Base" Version="2.6.5" />
+    <PackageReference Include="Microsoft.WindowsAppSDK.Foundation" Version="2.6.5" />
+    <PackageReference Include="Microsoft.WindowsAppSDK.InteractiveExperiences" Version="2.6.5" />
+    <PackageReference Include="Microsoft.WindowsAppSDK.DWrite" Version="2.6.5" />
+    <PackageReference Include="Microsoft.WindowsAppSDK.Runtime" Version="2.6.5" />
+    <PackageReference Include="Microsoft.WindowsAppSDK.WinUI" Version="2.6.5" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\AURA.Core\AURA.Core.vcxproj">
+      <Project>{A02A0001-5D24-4A1D-9A7C-000000000001}</Project>
+    </ProjectReference>
+  </ItemGroup>
+  <ItemGroup>
+    <ClInclude Include="Audio\CoreAudioEndpointService.h" />
+    <ClInclude Include="Diagnostics\Win32ProcessDiagnostics.h" />
+    <ClInclude Include="Displays\Win32DisplayAndFullscreenService.h" />
+    <ClInclude Include="Media\GsmtcMediaSessionService.h" />
+    <ClInclude Include="Notifications\WindowsNotificationService.h" />
+    <ClInclude Include="Startup\PackagedStartupService.h" />
+    <ClInclude Include="SystemEvents\OsCompatibilityProbe.h" />
+    <ClInclude Include="Windowing\OverlayWindowHost.h" />
+  </ItemGroup>
+  <ItemGroup>
+    <ClCompile Include="Audio\CoreAudioEndpointService.cpp" />
+    <ClCompile Include="Diagnostics\Win32ProcessDiagnostics.cpp" />
+    <ClCompile Include="Displays\Win32DisplayAndFullscreenService.cpp" />
+    <ClCompile Include="Media\GsmtcMediaSessionService.cpp" />
+    <ClCompile Include="Notifications\WindowsNotificationService.cpp" />
+    <ClCompile Include="Startup\PackagedStartupService.cpp" />
+    <ClCompile Include="SystemEvents\OsCompatibilityProbe.cpp" />
+    <ClCompile Include="Windowing\OverlayWindowHost.cpp" />
+  </ItemGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
+</Project>
