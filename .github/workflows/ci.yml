@@ -34,15 +34,15 @@ jobs:
         shell: pwsh
         run: .\scripts\build-windows.ps1 -Configuration Release -Platform x64 -RunTests
 
-      - name: Build Signed MSIX Package & Sideload Certificate
-        shell: pwsh
-        run: .\scripts\package-msix.ps1 -Configuration Release -Platform x64
-
       - name: Upload AURA Release Binaries (Portable EXE + Tests)
         uses: actions/upload-artifact@v4
         with:
           name: AURA-win-x64-Binaries
           path: out/Release-x64/
+
+      - name: Build Signed MSIX Package & Sideload Certificate
+        shell: pwsh
+        run: .\scripts\package-msix.ps1 -Configuration Release -Platform x64
 
       - name: Upload Signed MSIX Installer & Dev Certificate
         uses: actions/upload-artifact@v4
