@@ -26,6 +26,9 @@
     <EnableMsixTooling>true</EnableMsixTooling>
     <WindowsAppSDKSelfContained>true</WindowsAppSDKSelfContained>
     <UseCrtSDKReferenceStaticWarning>false</UseCrtSDKReferenceStaticWarning>
+    <AppxBundle>Never</AppxBundle>
+    <AppxSymbolPackageEnabled>false</AppxSymbolPackageEnabled>
+    <GenerateTestArtifacts>false</GenerateTestArtifacts>
     <WindowsPackageType Condition="'$(WindowsPackageType)' == ''">MSIX</WindowsPackageType>
     <AppxPackage Condition="'$(WindowsPackageType)' != 'None'">true</AppxPackage>
     <AppxPackage Condition="'$(WindowsPackageType)' == 'None'">false</AppxPackage>
@@ -45,6 +48,7 @@
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.props" />
   <ItemDefinitionGroup>
     <ClCompile>
+      <CompileAsWinRT>false</CompileAsWinRT>
       <PrecompiledHeader>NotUsing</PrecompiledHeader>
       <ForcedIncludeFiles>pch.h;%(ForcedIncludeFiles)</ForcedIncludeFiles>
     </ClCompile>
@@ -56,7 +60,7 @@
   <!-- Modular Windows App SDK 2.6.5 packages: explicitly excludes AI and ML/ONNX subpackages -->
   <ItemGroup>
     <PackageReference Include="Microsoft.Windows.CppWinRT" Version="3.0.260818.1" />
-    <PackageReference Include="Microsoft.Windows.SDK.BuildTools" Version="10.0.26100.1742" />
+    <PackageReference Include="Microsoft.Windows.SDK.BuildTools" Version="10.0.26100.4654" />
     <PackageReference Include="Microsoft.WindowsAppSDK.Base" Version="2.6.5" />
     <PackageReference Include="Microsoft.WindowsAppSDK.Foundation" Version="2.6.5" />
     <PackageReference Include="Microsoft.WindowsAppSDK.InteractiveExperiences" Version="2.6.5" />
@@ -152,10 +156,38 @@
       <DeploymentContent>true</DeploymentContent>
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </Content>
-    <Image Include="Assets\StoreLogo.png" />
-    <Image Include="Assets\Square44x44Logo.png" />
-    <Image Include="Assets\Square150x150Logo.png" />
-    <Image Include="Assets\Wide310x150Logo.png" />
+    <Image Include="Assets\StoreLogo.png">
+      <DeploymentContent>true</DeploymentContent>
+    </Image>
+    <Image Include="Assets\Square44x44Logo.png">
+      <DeploymentContent>true</DeploymentContent>
+    </Image>
+    <Image Include="Assets\Square150x150Logo.png">
+      <DeploymentContent>true</DeploymentContent>
+    </Image>
+    <Image Include="Assets\Wide310x150Logo.png">
+      <DeploymentContent>true</DeploymentContent>
+    </Image>
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
+  <Target Name="_BundleVcRedist" AfterTargets="Build" Condition="'$(VCToolsRedistDir)' != ''">
+    <ItemGroup>
+      <_AuraVcRedist Include="$(VCToolsRedistDir)$(Platform)\Microsoft.VC*.CRT\vcruntime140.dll" />
+      <_AuraVcRedist Include="$(VCToolsRedistDir)$(Platform)\Microsoft.VC*.CRT\vcruntime140_1.dll" />
+      <_AuraVcRedist Include="$(VCToolsRedistDir)$(Platform)\Microsoft.VC*.CRT\msvcp140.dll" />
+    </ItemGroup>
+    <Copy SourceFiles="@(_AuraVcRedist)" DestinationFolder="$(OutDir)" SkipUnchangedFiles="true" />
+  </Target>
+  <Target Name="_IncludeVcRedistInMsix" AfterTargets="GetPackagingOutputs" Condition="'$(WindowsPackageType)' != 'None' and '$(VCToolsRedistDir)' != ''">
+    <ItemGroup>
+      <_MsixVcRedist Include="$(VCToolsRedistDir)$(Platform)\Microsoft.VC*.CRT\vcruntime140.dll" />
+      <_MsixVcRedist Include="$(VCToolsRedistDir)$(Platform)\Microsoft.VC*.CRT\vcruntime140_1.dll" />
+      <_MsixVcRedist Include="$(VCToolsRedistDir)$(Platform)\Microsoft.VC*.CRT\msvcp140.dll" />
+      <PackagingOutputs Include="@(_MsixVcRedist)">
+        <OutputGroup>ContentFilesProjectOutputGroup</OutputGroup>
+        <ProjectName>$(ProjectName)</ProjectName>
+        <TargetPath>%(Filename)%(Extension)</TargetPath>
+      </PackagingOutputs>
+    </ItemGroup>
+  </Target>
 </Project>

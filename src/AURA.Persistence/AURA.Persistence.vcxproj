@@ -15,6 +15,8 @@
     <ProjectGuid>{A02A0002-5D24-4A1D-9A7C-000000000002}</ProjectGuid>
     <Keyword>Win32Proj</Keyword>
     <RootNamespace>AURAPersistence</RootNamespace>
+    <AppContainerApplication>false</AppContainerApplication>
+    <WindowsAppContainer>false</WindowsAppContainer>
   </PropertyGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.Default.props" />
   <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|x64'" Label="Configuration">
@@ -27,6 +29,11 @@
     <WholeProgramOptimization>true</WholeProgramOptimization>
   </PropertyGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.props" />
+  <ItemDefinitionGroup>
+    <ClCompile>
+      <CompileAsWinRT>false</CompileAsWinRT>
+    </ClCompile>
+  </ItemDefinitionGroup>
   <ItemGroup>
     <ProjectReference Include="..\AURA.Core\AURA.Core.vcxproj">
       <Project>{A02A0001-5D24-4A1D-9A7C-000000000001}</Project>

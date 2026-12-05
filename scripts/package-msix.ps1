@@ -17,6 +17,7 @@ New-Item -ItemType Directory -Force -Path $OutDir | Out-Null
 $MsbuildAppxDir = ($OutDir -replace '\\', '/') + '/'
 
 Push-Location $RepoRoot
+$pfxPath = Join-Path ([System.IO.Path]::GetTempPath()) "aura-msix-temp.pfx"
 try {
     $msbuildCmd = Get-Command msbuild.exe -ErrorAction SilentlyContinue
     if ($msbuildCmd) {
@@ -30,7 +31,6 @@ try {
     }
 
     # Ensure a local self-signed code-signing certificate exists for MSIX sideloading
-    # (Required by Windows UserNotificationListener & StartupTask capabilities)
     $cert = Get-ChildItem Cert:\CurrentUser\My | Where-Object { $_.Subject -eq $CertificateSubject } | Select-Object -First 1
     if (-not $cert) {
         Write-Host "==> Creating local development code-signing certificate ($CertificateSubject)..." -ForegroundColor Yellow
@@ -46,29 +46,71 @@ try {
     $cerPath = Join-Path $OutDir "AURA_DevCert.cer"
     Export-Certificate -Cert $cert -FilePath $cerPath -Force | Out-Null
 
-    Write-Host "==> Building signed Single-Project MSIX package..." -ForegroundColor Cyan
+    $pfxPlainPwd = [Guid]::NewGuid().ToString("N")
+    $pfxSecurePwd = ConvertTo-SecureString -String $pfxPlainPwd -Force -AsPlainText
+    Export-PfxCertificate -Cert $cert -FilePath $pfxPath -Password $pfxSecurePwd -Force | Out-Null
+
+    Write-Host "==> Building Single-Project MSIX package..." -ForegroundColor Cyan
     & $msbuildPath "src\AURA.App\AURA.App.vcxproj" `
         /restore `
         /t:Build `
         /p:Configuration=$Configuration `
         /p:Platform=$Platform `
         /p:WindowsPackageType=MSIX `
+        /p:WindowsAppContainer=false `
         /p:GenerateAppxPackageOnBuild=true `
+        /p:UapAppxPackageBuildMode=SideloadOnly `
+        /p:AppxBundle=Never `
+        /p:AppxPackageSigningEnabled=false `
+        /p:AppxSymbolPackageEnabled=false `
         /p:AppxPackageDir="$MsbuildAppxDir" `
-        /p:AppxPackageSigningEnabled=true `
-        /p:PackageCertificateThumbprint=$($cert.Thumbprint) `
         /m `
         /v:minimal
 
     if ($LASTEXITCODE -ne 0) {
-        throw "MSIX packaging failed with exit code $LASTEXITCODE"
+        throw "MSIX build failed with exit code $LASTEXITCODE"
     }
 
-    Write-Host "==> MSIX package and public .cer emitted to: $OutDir" -ForegroundColor Green
-    Write-Host "    To sideload locally:"
-    Write-Host "    1. (Admin once) Import-Certificate -FilePath '$cerPath' -CertStoreLocation Cert:\LocalMachine\TrustedPeople"
-    Write-Host "    2. Add-AppxPackage -Path (Get-ChildItem '$OutDir\*.msix' -Recurse | Select-Object -First 1).FullName"
+    $msixFile = Get-ChildItem -Path $OutDir -Filter "*.msix" -Recurse | Select-Object -First 1
+    if (-not $msixFile) {
+        $msixFile = Get-ChildItem -Path (Join-Path $RepoRoot "src\AURA.App") -Filter "*.msix" -Recurse | Select-Object -First 1
+        if ($msixFile) {
+            Copy-Item -Path $msixFile.FullName -Destination $OutDir -Force
+            $msixFile = Get-Item (Join-Path $OutDir $msixFile.Name)
+        }
+    }
+    if (-not $msixFile) {
+        throw "No .msix file was produced in $OutDir"
+    }
+
+    # Locate Windows SDK signtool.exe and sign with SHA-256
+    $sdkBinRoot = "${env:ProgramFiles(x86)}\Windows Kits\10\bin"
+    $signtool = Get-ChildItem -Path $sdkBinRoot -Filter "signtool.exe" -Recurse -ErrorAction SilentlyContinue |
+        Where-Object { $_.FullName -match "\\x64\\signtool\.exe$" } |
+        Sort-Object FullName -Descending |
+        Select-Object -First 1
+
+    if (-not $signtool) {
+        throw "signtool.exe not found under $sdkBinRoot"
+    }
+
+    Write-Host "==> Signing $($msixFile.Name) with $($signtool.FullName)..." -ForegroundColor Cyan
+    & $signtool.FullName sign /fd SHA256 /f $pfxPath /p $pfxPlainPwd $msixFile.FullName
+    if ($LASTEXITCODE -ne 0) {
+        throw "signtool.exe failed with exit code $LASTEXITCODE"
+    }
+
+    # Copy signed MSIX to top level of out\AppPackages\AURA_v1.0.0_x64.msix for clean download
+    $cleanMsixPath = Join-Path $OutDir "AURA_v1.0.0_x64.msix"
+    if ($msixFile.FullName -ne $cleanMsixPath) {
+        Copy-Item -Path $msixFile.FullName -Destination $cleanMsixPath -Force
+    }
+
+    Write-Host "==> Signed MSIX ($cleanMsixPath) and public certificate ($cerPath) ready!" -ForegroundColor Green
 }
 finally {
+    if (Test-Path $pfxPath) {
+        Remove-Item $pfxPath -Force -ErrorAction SilentlyContinue
+    }
     Pop-Location
 }
