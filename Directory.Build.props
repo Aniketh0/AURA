@@ -8,8 +8,10 @@
     <EnableNativePackageReferenceSupport>true</EnableNativePackageReferenceSupport>
     <CppWinRTModernIDL>true</CppWinRTModernIDL>
     <CppWinRTNamespaceMergeDepth>1</CppWinRTNamespaceMergeDepth>
-    <OutDir>$(MSBuildThisFileDirectory)out\$(Configuration)-$(Platform)\$(MSBuildProjectName)\</OutDir>
-    <IntDir>$(MSBuildThisFileDirectory)out\obj\$(Configuration)-$(Platform)\$(MSBuildProjectName)\</IntDir>
+    <AuraBuildFlavor Condition="'$(WindowsPackageType)' == 'MSIX'">$(Configuration)-$(Platform)-MSIX</AuraBuildFlavor>
+    <AuraBuildFlavor Condition="'$(WindowsPackageType)' != 'MSIX'">$(Configuration)-$(Platform)</AuraBuildFlavor>
+    <OutDir>$(MSBuildThisFileDirectory)out\$(AuraBuildFlavor)\$(MSBuildProjectName)\</OutDir>
+    <IntDir>$(MSBuildThisFileDirectory)out\obj\$(AuraBuildFlavor)\$(MSBuildProjectName)\</IntDir>
   </PropertyGroup>
 
   <ItemDefinitionGroup>

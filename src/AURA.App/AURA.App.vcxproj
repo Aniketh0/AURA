@@ -46,6 +46,7 @@
   <ItemDefinitionGroup>
     <ClCompile>
       <PrecompiledHeader>NotUsing</PrecompiledHeader>
+      <ForcedIncludeFiles>pch.h;%(ForcedIncludeFiles)</ForcedIncludeFiles>
     </ClCompile>
     <Link>
       <SubSystem>Windows</SubSystem>
@@ -129,32 +130,32 @@
   <ItemGroup>
     <Content Include="..\..\assets\themes\obsidian.json">
       <Link>assets\themes\obsidian.json</Link>
+      <TargetPath>assets\themes\obsidian.json</TargetPath>
+      <DeploymentContent>true</DeploymentContent>
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </Content>
     <Content Include="..\..\assets\themes\glass.json">
       <Link>assets\themes\glass.json</Link>
+      <TargetPath>assets\themes\glass.json</TargetPath>
+      <DeploymentContent>true</DeploymentContent>
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </Content>
     <Content Include="..\..\assets\themes\neon.json">
       <Link>assets\themes\neon.json</Link>
+      <TargetPath>assets\themes\neon.json</TargetPath>
+      <DeploymentContent>true</DeploymentContent>
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </Content>
     <Content Include="..\..\assets\themes\minimal.json">
       <Link>assets\themes\minimal.json</Link>
+      <TargetPath>assets\themes\minimal.json</TargetPath>
+      <DeploymentContent>true</DeploymentContent>
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </Content>
-    <Image Include="..\..\assets\icons\StoreLogo.png">
-      <Link>Assets\StoreLogo.png</Link>
-    </Image>
-    <Image Include="..\..\assets\icons\Square44x44Logo.png">
-      <Link>Assets\Square44x44Logo.png</Link>
-    </Image>
-    <Image Include="..\..\assets\icons\Square150x150Logo.png">
-      <Link>Assets\Square150x150Logo.png</Link>
-    </Image>
-    <Image Include="..\..\assets\icons\Wide310x150Logo.png">
-      <Link>Assets\Wide310x150Logo.png</Link>
-    </Image>
+    <Image Include="Assets\StoreLogo.png" />
+    <Image Include="Assets\Square44x44Logo.png" />
+    <Image Include="Assets\Square150x150Logo.png" />
+    <Image Include="Assets\Wide310x150Logo.png" />
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
 </Project>
